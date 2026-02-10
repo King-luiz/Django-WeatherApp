@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Global Weather App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 900px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+        }
+
+        .search-box button {
+            padding: 12px 20px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            background: #00c6ff;
+            color: white;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .search-box button:hover {
+            background: #0072ff;
+        }
+
+        .weather-card {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .card h3 {
+            font-size: 14px;
+            font-weight: 400;
+            opacity: 0.8;
+        }
+
+        .card p {
+            font-size: 22px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .footer {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 13px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🌍 Global Weather Dashboard</h1>
+<form method="POST" action="">
+    {% csrf_token %}
+    <div class="search-box">
+        <input type="text" name= "city"  id="countryInput" placeholder="Enter country name e.g Kenya">
+        <button id="searchBtn">Search</button>
+    </div>
+</form>
+{% if data.country_code %}
+    <div class="weather-card">
+        <div class="card">
+            <h3>Country</h3>
+            <p id="country">{{city}}</p>
+        </div>
+
+        <div class="card">
+            <h3>Country Code</h3>
+            <p id="countryCode">{{data.country_code}}</p>
+        </div>
+
+        <div class="card">
+            <h3>Coordinates</h3>
+            <p id="coords">{{data.coordinates}}</p>
+        </div>
+
+        <div class="card">
+            <h3>Temperature (°C)</h3>
+            <p id="temp">{{data.temp}}</p>
+        </div>
+
+        <div class="card">
+            <h3>Pressure (hPa)</h3>
+            <p id="pressure">{{data.pressure}}</p>
+        </div>
+
+        <div class="card">
+            <h3>Humidity (%)</h3>
+            <p id="humidity">{{data.humidity}}</p>
+        </div>
+
+        <div class="card">
+            <h3>Weather Status</h3>
+            <p id="status">{{data.weather_status}}</p>
+        </div>
+        <div class="card">
+            <h3>Sunset</h3>
+            <p id="sunset">{{data.sunset}}</p>
+        </div>
+        <div class="card">
+            <h3>UV</h3>
+            <p id="uv">{{data.uv}}</p>
+        </div>
+        <div class="card">
+            <h3>Northwest</h3>
+            <p id="northwest">{{data.northwest}}</p>
+        </div>
+    </div>
+{% endif %}
+    <div class="footer">
+        Powered by OpenWeather API
+    </div>
+</div>
+
+</body>
+</html>
